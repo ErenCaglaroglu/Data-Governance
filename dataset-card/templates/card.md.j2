@@ -1,0 +1,70 @@
+# Training Dataset Kimlik Kartı: {{ m.dataset_name }}
+
+*Oluşturulma: {{ today }} · Kart doluluğu: {{ comp.filled }}/{{ comp.total }}*
+{% if comp.missing_required %}
+
+> **Eksik zorunlu alanlar:** {{ comp.missing_required | join(", ") }}
+{% endif %}
+
+## 1. Kimlik ve sorumluluk
+
+| Alan | Değer |
+|---|---|
+| {{ labels.dataset_name }} | {{ m.dataset_name }} |
+| {{ labels.version }} | {{ m.version }} |
+| {{ labels.owner }} | {{ m.owner }} |
+| {{ labels.steward }} | {{ m.steward }} |
+
+## 2. Kaynak
+
+| Alan | Değer |
+|---|---|
+| {{ labels.source_system }} | {{ m.source_system }} |
+| {{ labels.collection_method }} | {{ m.collection_method }} |
+| {{ labels.time_range }} | {{ m.time_range }} |
+| {{ labels.upstream }} | {{ m.upstream }} |
+
+## 3. Amaç
+
+- **{{ labels.intended_use }}:** {{ m.intended_use }}
+- **{{ labels.out_of_scope_use }}:** {{ m.out_of_scope_use }}
+
+## 4. İçerik profili
+
+- Satır: **{{ "{:,}".format(p.n_rows).replace(",", ".") }}** · Kolon: **{{ p.n_cols }}** · Tekrar eden satır: **{{ p.duplicate_rows }}** · Genel boş oranı: **%{{ "%.1f"|format(p.overall_missing_pct * 100) }}**
+
+| Kolon | Tip | Boş % | Tekil değer |
+|---|---|---|---|
+{% for c in p.columns %}
+| {{ c.name }} | {{ c.dtype }} | {{ "%.1f"|format(c.missing_pct * 100) }} | {{ c.unique_count }} |
+{% endfor %}
+
+## 5. Hassas veri (kural tabanlı tespit, kullanıcı onaylı)
+
+{% if pii %}
+| Kolon | Kategori | Yöntem | Gerekçe |
+|---|---|---|---|
+{% for f in pii %}
+| {{ f.column }} | {{ f.label }} | {{ f.method }} | {{ f.reason }} |
+{% endfor %}
+{% else %}
+Onaylanmış hassas kolon yok.
+{% endif %}
+
+## 6. Kalite notları
+
+{% if p.quality_issues %}
+{% for q in p.quality_issues %}
+- {{ q }}
+{% endfor %}
+{% else %}
+- Otomatik kontrollerde uyarı çıkmadı.
+{% endif %}
+
+## 7. Kısıtlar ve izinler
+
+- **{{ labels.known_limitations }}:** {{ m.known_limitations }}
+- **{{ labels.license }}:** {{ m.license }}
+
+---
+*Bu kart otomatik profil ve kural tabanlı kontrollerle hazırlanmıştır. Bir uyum (compliance) değerlendirmesi değildir.*

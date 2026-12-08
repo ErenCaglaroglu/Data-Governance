@@ -1,0 +1,59 @@
+# Model Kartı: {{ model_name }} v{{ version }}
+
+*Oluşturulma: {{ today }} · Risk seviyesi: **{{ risk_level }}** · Durum: **{{ status }}***
+
+## 1. Amaç
+
+- **Kullanım amacı:** {{ meta.intended_use }}
+- **Uygun olmayan kullanımlar:** {{ meta.out_of_scope_use }}
+- **Sahip:** {{ meta.owner }} · **Steward:** {{ meta.steward }}
+
+## 2. Eğitim verisi
+
+- **Veri seti:** {{ meta.dataset_name }} ({{ meta.version }})
+- **Dosya SHA-256:** `{{ dataset_sha256 }}`
+- **Satır / kolon:** {{ data_gate.metrics.n_rows }} / {{ data_gate.metrics.n_cols }}
+- **Veri kapısı:** {{ data_gate.status }}{% if data_gate.warnings %} ({{ data_gate.warnings | length }} uyarı){% endif %}
+
+- Ayrıntılı veri profili ve PII taraması için bu sürüme eklenen `dataset_card.md` dosyasına bakın.
+
+## 3. Model
+
+- **Algoritma:** {{ algorithm }}
+- **Özellikler:** {{ features | join(", ") }}
+- **Hedef:** {{ target }}
+
+## 4. Değerlendirme (test seti, n={{ metrics.n_test }})
+
+| Metrik | Değer | Eşik |
+|---|---|---|
+| ROC AUC | {{ "%.3f"|format(metrics.roc_auc) }} | ≥ {{ "%.2f"|format(policy.model_gate.min_roc_auc) }} |
+| Accuracy | {{ "%.3f"|format(metrics.accuracy) }} | — |
+| F1 | {{ "%.3f"|format(metrics.f1) }} | — |
+| Parity gap ({{ policy.model_gate.fairness_group_column }}) | {{ "%.3f"|format(metrics.parity_gap) }} | ≤ {{ "%.2f"|format(policy.model_gate.max_parity_gap) }} |
+
+{% if metrics.positive_rate_by_group %}
+**Gruplara göre pozitif tahmin oranı:**
+
+| Grup | Oran |
+|---|---|
+{% for g, r in metrics.positive_rate_by_group.items() %}
+| {{ g }} | {{ "%.3f"|format(r) }} |
+{% endfor %}
+{% endif %}
+
+**Model kapısı:** {{ model_gate.status }}
+{% for r in model_gate.reasons %}
+- {{ r }}
+{% endfor %}
+
+## 5. Onay
+
+{% if approved_by %}
+- **Onaylayan:** {{ approved_by }} · **Tarih:** {{ approved_at }}
+{% else %}
+- İnsan onayı bekleniyor. Onaylanana kadar bu sürüm `@{{ policy.registry.champion_alias }}` olamaz.
+{% endif %}
+
+---
+*Bu kart pipeline tarafından otomatik üretilmiştir. Bir uyum (compliance) değerlendirmesi değildir; EU AI Act ve Model Cards for Model Reporting'deki soruları sormayı kolaylaştırır.*

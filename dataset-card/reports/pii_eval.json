@@ -1,0 +1,328 @@
+{
+  "summary": {
+    "kolon_sayisi": 34,
+    "pii_kolon": 19,
+    "pii_olmayan_kolon": 15,
+    "tp": 17,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.895,
+    "recall": 0.895,
+    "kategori": {
+      "Adres": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "Doğum tarihi": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "E-posta": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1
+      },
+      "IBAN": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "IP adresi": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0
+      },
+      "TC Kimlik No": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "Ad / Soyad": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "Telefon": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "kolon": "email",
+      "senaryo": "açık isim, temiz",
+      "gercek": "E-posta",
+      "tahmin": "E-posta",
+      "yontem": "kolon adı + değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "telefon",
+      "senaryo": "açık isim, temiz",
+      "gercek": "Telefon",
+      "tahmin": "Telefon",
+      "yontem": "kolon adı + değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "tckn",
+      "senaryo": "açık isim, temiz",
+      "gercek": "TC Kimlik No",
+      "tahmin": "TC Kimlik No",
+      "yontem": "kolon adı + değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "iban",
+      "senaryo": "açık isim, temiz",
+      "gercek": "IBAN",
+      "tahmin": "IBAN",
+      "yontem": "kolon adı + değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "ad_soyad",
+      "senaryo": "açık isim, temiz",
+      "gercek": "Ad / Soyad",
+      "tahmin": "Ad / Soyad",
+      "yontem": "kolon adı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "ip_address",
+      "senaryo": "açık isim, temiz",
+      "gercek": "IP adresi",
+      "tahmin": "IP adresi",
+      "yontem": "kolon adı + değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "dogum_tarihi",
+      "senaryo": "açık isim, temiz",
+      "gercek": "Doğum tarihi",
+      "tahmin": "Doğum tarihi",
+      "yontem": "kolon adı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "ev_adresi",
+      "senaryo": "açık isim, temiz",
+      "gercek": "Adres",
+      "tahmin": "Adres",
+      "yontem": "kolon adı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "Musteri_EPosta",
+      "senaryo": "kirli: %30 boş, %10 geçersiz",
+      "gercek": "E-posta",
+      "tahmin": "E-posta",
+      "yontem": "kolon adı + değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "cep_tel",
+      "senaryo": "kirli: %20 boş, %20 geçersiz",
+      "gercek": "Telefon",
+      "tahmin": "Telefon",
+      "yontem": "kolon adı + değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "tc_kimlik",
+      "senaryo": "kirli: sayısal, %25 boş",
+      "gercek": "TC Kimlik No",
+      "tahmin": "TC Kimlik No",
+      "yontem": "kolon adı + değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "IBAN No",
+      "senaryo": "boşluklu IBAN, %10 boş",
+      "gercek": "IBAN",
+      "tahmin": "IBAN",
+      "yontem": "kolon adı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "col_7",
+      "senaryo": "anlamsız isim",
+      "gercek": "E-posta",
+      "tahmin": "E-posta",
+      "yontem": "değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "iletisim",
+      "senaryo": "anlamsız isim",
+      "gercek": "Telefon",
+      "tahmin": "Telefon",
+      "yontem": "değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "ref_no",
+      "senaryo": "anlamsız isim",
+      "gercek": "TC Kimlik No",
+      "tahmin": "TC Kimlik No",
+      "yontem": "değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "hesap",
+      "senaryo": "anlamsız isim",
+      "gercek": "IBAN",
+      "tahmin": "IBAN",
+      "yontem": "değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "kaynak",
+      "senaryo": "anlamsız isim",
+      "gercek": "IP adresi",
+      "tahmin": "IP adresi",
+      "yontem": "değer formatı",
+      "sonuc": "Doğru tespit"
+    },
+    {
+      "kolon": "musteri",
+      "senaryo": "anlamsız isim (ad soyad değerleri)",
+      "gercek": "Ad / Soyad",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Kaçırıldı"
+    },
+    {
+      "kolon": "aciklama_karisik",
+      "senaryo": "serbest metin içinde kısmi e-posta",
+      "gercek": "E-posta",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Kaçırıldı"
+    },
+    {
+      "kolon": "musteri_id",
+      "senaryo": "PII değil: sıra no",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "siparis_no",
+      "senaryo": "PII değil: 11 haneli rastgele sayı",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "product_name",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "urun_adi",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "adet",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "aylik_ucret",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "kayit_tarihi",
+      "senaryo": "PII değil: tarih",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "il",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "segment",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "churn",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "versiyon",
+      "senaryo": "PII değil: 4 parçalı versiyon numarası",
+      "gercek": "—",
+      "tahmin": "IP adresi",
+      "yontem": "değer formatı",
+      "sonuc": "Yanlış alarm"
+    },
+    {
+      "kolon": "tel_kablo_uzunlugu_m",
+      "senaryo": "PII değil: yanıltıcı isim",
+      "gercek": "—",
+      "tahmin": "Telefon",
+      "yontem": "kolon adı",
+      "sonuc": "Yanlış alarm"
+    },
+    {
+      "kolon": "posta_kutusu_kapasitesi",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "ship_date",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    },
+    {
+      "kolon": "fatura_tutari",
+      "senaryo": "PII değil",
+      "gercek": "—",
+      "tahmin": "—",
+      "yontem": "—",
+      "sonuc": "Doğru (PII yok)"
+    }
+  ]
+}

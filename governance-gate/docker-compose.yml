@@ -1,0 +1,38 @@
+# Yerel demo ortamı: MLflow (http://localhost:5000) + Airflow (http://localhost:8080, admin / admin)
+services:
+  mlflow:
+    # Ayrı imaj indirmemek için Airflow imajındaki MLflow kurulumu kullanılır
+    build: .
+    image: governance-gate-airflow
+    user: "0"
+    entrypoint: ["mlflow"]
+    command: >
+      server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts --serve-artifacts
+      --allowed-hosts "*"
+    ports: ["5000:5000"]
+    volumes: [mlflow-data:/mlflow]
+
+  airflow:
+    build: .
+    image: governance-gate-airflow
+    command: standalone
+    depends_on: [mlflow]
+    ports: ["8080:8080"]
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/governance/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/passwords.json
+      GOVERNANCE_HOME: /opt/governance
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    volumes:
+      - ./:/opt/governance:ro
+      - airflow-data:/opt/airflow
+      - ./config/airflow_passwords.json:/opt/airflow/passwords.json
+
+volumes:
+  mlflow-data:
+  airflow-data:

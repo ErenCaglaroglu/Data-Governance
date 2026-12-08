@@ -1,0 +1,24 @@
+# Governance politikası: pipeline'daki iki kapının eşikleri.
+# Bu dosya kodla aynı repoda versiyonlanır; eşik değişikliği bir PR ile görünür olur.
+
+data_gate:
+  # Bu kategorilerde PII bulunan veri eğitime giremez.
+  blocked_pii_categories: [national_id, iban, email, phone, person_name, address, ip_address]
+  # Bu kategoriler uyarı üretir ama durdurmaz (ör. doğum tarihi yerine yaş).
+  warn_pii_categories: [birth_date]
+  max_overall_missing_pct: 0.05
+  max_duplicate_rows: 0
+  # Dataset kartında boş bırakılamayacak alanlar
+  required_metadata: [dataset_name, owner, source_system, intended_use]
+
+model_gate:
+  min_roc_auc: 0.70
+  # Pozitif tahmin oranının gruplar arasındaki en büyük farkı (demographic parity gap)
+  max_parity_gap: 0.15
+  fairness_group_column: yas_grubu
+
+registry:
+  model_name: churn_model
+  champion_alias: champion
+  # Bu etiketler olmadan bir sürüm champion olamaz.
+  required_tags: [data_owner, dataset_sha256, pii_check, data_gate, model_gate, risk_level, intended_use]

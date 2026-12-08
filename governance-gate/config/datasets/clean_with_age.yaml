@@ -1,0 +1,18 @@
+file: data/clean.csv
+target: churn
+id_column: musteri_id
+categorical: [il, yas_grubu]   # yaş grubu modele özellik olarak giriyor
+numeric: [abonelik_suresi_ay, aylik_ucret, sikayet_sayisi]
+metadata:
+  dataset_name: Müşteri churn eğitim seti (anonimleştirilmiş, yaş grubu özellikli)
+  version: "2026-12"
+  owner: CRM Analitik Ekibi
+  steward: Veri Yönetişimi Ofisi
+  source_system: crm.customer_snapshot (sentetik)
+  collection_method: Aylık CRM snapshot, kişisel kolonlar çıkarılmış
+  time_range: 2019-2025
+  intended_use: Abonelik iptali (churn) riskinin tahmini, elde tutma kampanyası önceliklendirme
+  out_of_scope_use: Bireysel fiyatlandırma, kredi kararı, işe alım
+  known_limitations: Sentetik veri; yaş yalnızca aralık olarak var
+  license: Kurum içi kullanım
+  upstream: crm.customer, crm.subscription, crm.complaint
