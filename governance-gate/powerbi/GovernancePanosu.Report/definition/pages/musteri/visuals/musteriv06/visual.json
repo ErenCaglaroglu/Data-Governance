@@ -3,10 +3,10 @@
   "name": "musteriv06",
   "position": {
     "x": 20,
-    "y": 190,
+    "y": 212,
     "z": 6000,
     "width": 340,
-    "height": 250,
+    "height": 232,
     "tabOrder": 6000
   },
   "visual": {

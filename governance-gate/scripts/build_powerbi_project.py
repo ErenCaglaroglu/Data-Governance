@@ -154,6 +154,10 @@ def title_obj(text):
         "text": {"expr": {"Literal": {"Value": "'" + text.replace("'", "''") + "'"}}}}}]}
 
 
+# Kart değerini kısaltmadan göster (199 B yerine 199.402)
+CARD_FULL = {"labels": [{"properties": {"labelDisplayUnits": {"expr": {"Literal": {"Value": "1D"}}}}}]}
+
+
 class Page:
     def __init__(self, name, display):
         self.name, self.display, self.visuals = name, display, []
@@ -181,7 +185,7 @@ class Page:
             "visual": visual,
         })
 
-    def text(self, x, y, w, h, value, size="20pt", bold=True):
+    def text(self, x, y, w, h, value, size="18pt", bold=True):
         style = {"fontSize": size}
         if bold:
             style["fontWeight"] = "bold"
@@ -200,18 +204,18 @@ class Page:
 def build_pages():
     T, R = "calistirmalar", "musteri_tahminleri"
     p1 = Page("yonetisim", "Yapay Zeka Yönetişimi")
-    p1.text(20, 5, 1240, 40, "Yapay Zeka Yönetişimi: modeller canlıya çıkmadan önce ne oldu?")
-    p1.text(20, 42, 1240, 28, "Her model kişisel veri, performans ve adalet kontrolünden ve insan "
+    p1.text(20, 0, 1240, 52, "Yapay Zeka Yönetişimi: modeller canlıya çıkmadan önce ne oldu?")
+    p1.text(20, 50, 1240, 32, "Her model kişisel veri, performans ve adalet kontrolünden ve insan "
                               "onayından geçer. Durdurulan denemeler de kayıtta kalır.", "11pt", False)
     for i, (m, t) in enumerate([("Toplam Deneme", T), ("Durdurulan", T),
                                 ("Anonimleştirilen Deneme", T), ("Yakalanan Kişisel Veri Kolonu", T),
                                 ("Canlıdaki Model", T)]):
-        p1.add("card", 20 + i * 250, 78, 235, 100, {"Values": [M(t, m)]})
-    p1.add("donutChart", 20, 190, 400, 250, {"Category": [C(T, "sonuc")], "Y": [M(T, "Toplam Deneme")]},
+        p1.add("card", 20 + i * 250, 84, 235, 122, {"Values": [M(t, m)]})
+    p1.add("donutChart", 20, 212, 400, 232, {"Category": [C(T, "sonuc")], "Y": [M(T, "Toplam Deneme")]},
            "Denemelerin sonucu")
-    p1.add("clusteredBarChart", 440, 190, 400, 250,
+    p1.add("clusteredBarChart", 440, 212, 400, 232,
            {"Category": [C(T, "durdugu_kapi")], "Y": [M(T, "Durdurulan")]}, "Nerede ve neden durduruldu")
-    p1.add("clusteredColumnChart", 860, 190, 400, 250,
+    p1.add("clusteredColumnChart", 860, 212, 400, 232,
            {"Category": [C("adalet", "yas_grubu")], "Series": [C("adalet", "veri_seti")],
             "Y": [M("adalet", "Pozitif Tahmin Oranı")]}, "Yaş grubuna göre tahmin oranı (adalet)")
     p1.add("tableEx", 20, 452, 640, 260,
@@ -225,17 +229,18 @@ def build_pages():
            "Model sürümleri ve onaylar")
 
     p2 = Page("musteri", "Müşteri Kaybı Riski")
-    p2.text(20, 5, 1240, 40, "Müşteri Kaybı Riski: hangi müşteriler ayrılabilir?")
-    p2.text(20, 42, 1240, 28, "Tahminler yönetişim kontrollerinden geçmiş ve onaylanmış canlı modelle "
+    p2.text(20, 0, 1240, 52, "Müşteri Kaybı Riski: hangi müşteriler ayrılabilir?")
+    p2.text(20, 50, 1240, 32, "Tahminler yönetişim kontrollerinden geçmiş ve onaylanmış canlı modelle "
                               "üretildi. Kişisel veri içermez.", "11pt", False)
     for i, m in enumerate(["Müşteri Sayısı", "Yüksek Riskli Müşteri", "Yüksek Risk Oranı",
                            "Risk Altındaki Aylık Gelir"]):
-        p2.add("card", 20 + i * 260, 78, 245, 100, {"Values": [M(R, m)]})
-    p2.add("donutChart", 20, 190, 340, 250,
+        p2.add("card", 20 + i * 260, 84, 245, 122, {"Values": [M(R, m)]},
+               objects=CARD_FULL if m == "Risk Altındaki Aylık Gelir" else None)
+    p2.add("donutChart", 20, 212, 340, 232,
            {"Category": [C(R, "risk_segmenti")], "Y": [M(R, "Müşteri Sayısı")]}, "Risk dağılımı")
-    p2.add("clusteredBarChart", 375, 190, 340, 250,
+    p2.add("clusteredBarChart", 375, 212, 340, 232,
            {"Category": [C(R, "il")], "Y": [M(R, "Ortalama Ayrılma Olasılığı")]}, "İllere göre ayrılma riski")
-    p2.add("clusteredColumnChart", 730, 190, 330, 250,
+    p2.add("clusteredColumnChart", 730, 212, 330, 232,
            {"Category": [C(R, "sikayet_sayisi")], "Y": [M(R, "Ortalama Ayrılma Olasılığı")]},
            "Şikâyet sayısına göre risk")
     olas = C(R, "ayrilma_olasiligi")
@@ -243,7 +248,7 @@ def build_pages():
            {"Values": [C(R, "musteri_id"), C(R, "il"), C(R, "yas_grubu"), C(R, "abonelik_suresi_ay"),
                        C(R, "aylik_ucret"), C(R, "sikayet_sayisi"), olas, C(R, "risk_segmenti")]},
            "Aranacak müşteriler (en riskliden başlayarak)", sort=(olas, "Descending"))
-    p2.add("slicer", 1075, 78, 185, 300, {"Values": [C(R, "il")]}, "İl")
+    p2.add("slicer", 1075, 86, 185, 292, {"Values": [C(R, "il")]}, "İl")
     p2.add("slicer", 1075, 390, 185, 180, {"Values": [C(R, "risk_segmenti")]}, "Risk segmenti")
     return [p1, p2]
 
