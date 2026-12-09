@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "yonetisimv08",
+  "position": {
+    "x": 440,
+    "y": 190,
+    "z": 8000,
+    "width": 400,
+    "height": 250,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "durdugu_kapi"
+                }
+              },
+              "queryRef": "calistirmalar.durdugu_kapi",
+              "nativeQueryRef": "durdugu_kapi"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "Durdurulan"
+                }
+              },
+              "queryRef": "calistirmalar.Durdurulan",
+              "nativeQueryRef": "Durdurulan"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nerede ve neden durduruldu'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

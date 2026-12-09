@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "musteriv10",
+  "position": {
+    "x": 1075,
+    "y": 78,
+    "z": 10000,
+    "width": 185,
+    "height": 300,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "il"
+                }
+              },
+              "queryRef": "musteri_tahminleri.il",
+              "nativeQueryRef": "il"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'İl'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+table model_surumleri
+
+	column model_surumu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_surumu
+
+	column olusturulma_utc
+		dataType: string
+		summarizeBy: none
+		sourceColumn: olusturulma_utc
+
+	column veri_seti
+		dataType: string
+		summarizeBy: none
+		sourceColumn: veri_seti
+
+	column anonimlestirme
+		dataType: string
+		summarizeBy: none
+		sourceColumn: anonimlestirme
+
+	column risk_seviyesi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_seviyesi
+
+	column roc_auc
+		dataType: double
+		summarizeBy: none
+		sourceColumn: roc_auc
+
+	column adalet_farki
+		dataType: double
+		summarizeBy: none
+		sourceColumn: adalet_farki
+
+	column onay_durumu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: onay_durumu
+
+	column onaylayan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: onaylayan
+
+	column onay_zamani
+		dataType: string
+		summarizeBy: none
+		sourceColumn: onay_zamani
+
+	column onay_notu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: onay_notu
+
+	column champion_mi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: champion_mi
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	partition model_surumleri = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents("C:\Users\pc\Desktop\DataGovernance-mlflow\governance-gate\powerbi_data\model_surumleri.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"model_surumu", type text}, {"olusturulma_utc", type text}, {"veri_seti", type text}, {"anonimlestirme", type text}, {"risk_seviyesi", type text}, {"roc_auc", type number}, {"adalet_farki", type number}, {"onay_durumu", type text}, {"onaylayan", type text}, {"onay_zamani", type text}, {"onay_notu", type text}, {"champion_mi", type text}, {"run_id", type text}}, "en-US")
+				in
+				    Tipler

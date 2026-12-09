@@ -11,6 +11,18 @@ data_gate:
   # Dataset kartında boş bırakılamayacak alanlar
   required_metadata: [dataset_name, owner, source_system, intended_use]
 
+# Anonimleştirme: `anonymize: true` olan veri setlerinde veri kapısından ÖNCE uygulanır.
+# Kural tanımlı olmayan bir PII kolonu kalırsa veri kapısı yine durdurur.
+anonymization:
+  # Model için gereksiz doğrudan tanımlayıcılar silinir
+  drop_categories: [person_name, email, phone, iban, address, ip_address]
+  # Eşleştirme için gereken anahtar: tuzlu SHA-256 ile takma ada çevrilir (kategori: yeni kolon adı)
+  pseudonymize_categories:
+    national_id: kisi_anahtari
+  # Dolaylı tanımlayıcılar kabalaştırılır
+  generalize:
+    yas: {new_column: yas_grubu, age_bands: [18, 30, 45, 60]}
+
 model_gate:
   min_roc_auc: 0.70
   # Pozitif tahmin oranının gruplar arasındaki en büyük farkı (demographic parity gap)

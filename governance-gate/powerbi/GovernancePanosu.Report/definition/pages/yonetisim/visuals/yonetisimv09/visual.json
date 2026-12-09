@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "yonetisimv09",
+  "position": {
+    "x": 860,
+    "y": 190,
+    "z": 9000,
+    "width": 400,
+    "height": 250,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "adalet"
+                    }
+                  },
+                  "Property": "yas_grubu"
+                }
+              },
+              "queryRef": "adalet.yas_grubu",
+              "nativeQueryRef": "yas_grubu"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "adalet"
+                    }
+                  },
+                  "Property": "veri_seti"
+                }
+              },
+              "queryRef": "adalet.veri_seti",
+              "nativeQueryRef": "veri_seti"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "adalet"
+                    }
+                  },
+                  "Property": "Pozitif Tahmin Oranı"
+                }
+              },
+              "queryRef": "adalet.Pozitif Tahmin Oranı",
+              "nativeQueryRef": "Pozitif Tahmin Oranı"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Yaş grubuna göre tahmin oranı (adalet)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

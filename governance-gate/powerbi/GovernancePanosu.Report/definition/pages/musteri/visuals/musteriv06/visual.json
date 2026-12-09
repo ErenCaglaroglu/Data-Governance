@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "musteriv06",
+  "position": {
+    "x": 20,
+    "y": 190,
+    "z": 6000,
+    "width": 340,
+    "height": 250,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "risk_segmenti"
+                }
+              },
+              "queryRef": "musteri_tahminleri.risk_segmenti",
+              "nativeQueryRef": "risk_segmenti"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "Müşteri Sayısı"
+                }
+              },
+              "queryRef": "musteri_tahminleri.Müşteri Sayısı",
+              "nativeQueryRef": "Müşteri Sayısı"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Risk dağılımı'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

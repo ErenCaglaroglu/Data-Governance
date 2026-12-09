@@ -24,6 +24,18 @@ python scripts/run_scenarios.py     # üç senaryoyu tetikler
 
 Üçüncü senaryo onay bekler: Airflow'da `governance_gate` > `3_temiz_veri` > `human_approval` > **Gerekli işlem** sekmesinden bir not yazıp **Onayla**'ya basın.
 
+## Power BI panosu
+
+Sonuçlar teknik olmayan okuyucular için iki sayfalık bir Power BI raporuna dönüşür: üst yönetim için yönetişim panosu, iş birimleri için müşteri kaybı riski.
+
+- `scripts/export_powerbi.py` MLflow kayıtlarını `powerbi_data/` altına beş CSV olarak yazar (kişisel veri içermez).
+- `scripts/build_powerbi_project.py` bu CSV'lerden hazır bir Power BI projesi (`powerbi/GovernancePanosu.pbip`) üretir. Power BI Desktop ile açıp **Yenile**'ye basmak yeterli. CSV yolları mutlak yazıldığı için kendi bilgisayarında bu betiği bir kez çalıştır.
+- Elle kurmak isteyenler için adım adım rehber: [POWERBI.md](POWERBI.md).
+
+![Power BI yönetişim panosu](screenshots/09_powerbi_yonetisim.png)
+
+![Power BI müşteri kaybı riski](screenshots/10_powerbi_musteri_riski.png)
+
 ## Senaryolar
 
 | Çalıştırma | Veri | Sonuç |
@@ -31,18 +43,20 @@ python scripts/run_scenarios.py     # üç senaryoyu tetikler
 | `1_pii_ham_veri` | Ham CRM çıktısı (ad soyad, e-posta, telefon, TCKN, IBAN) | Veri kapısında durur, 5 PII kolonu listelenir |
 | `2_yas_ozellikli` | Temiz veri, yaş grubu modele özellik olarak giriyor | Model kapısında durur: parity gap 0,152 > 0,15 |
 | `3_temiz_veri` | Temiz veri, yaş grubu sadece adalet ölçümünde | İki kapıdan geçer, onaydan sonra `@champion` |
+| `4_pii_anonimlestirilmis` | 1. senaryodaki ham veri, `anonymize: true` | Önce anonimleştirilir (ad, e-posta, telefon, IBAN silinir; TCKN tuzlu SHA-256 ile takma ada çevrilir; yaş aralığa dönüşür), sonra iki kapıdan geçip onay bekler |
 
 İkinci senaryodaki düzeltme bilinçli bir governance kararıdır: yaş grubu modelden çıkarılır ama adaleti ölçmek için veride tutulur. Fark eşiğe çok yakın (0,152); veri sentetik ve eşikler örnek amaçlıdır.
 
 ## DAG
 
 ```
-ingest -> data_gate -> train -> model_gate -> register -> human_approval -> apply_decision
+ingest -> anonymize -> data_gate -> train -> model_gate -> register -> human_approval -> apply_decision
 ```
 
 | Task | Ne yapar | MLflow'a yazdığı |
 |---|---|---|
 | `ingest` | Dosyanın SHA-256 parmak izini alır, run açar | `dataset_sha256`, `data_owner`, Airflow run id |
+| `anonymize` | Veri setinde `anonymize: true` ise PII'yi politikaya göre temizler, temiz kopyayla devam eder | `anonymization_report.md/json`, `anonymized_columns`, ham ve temiz dosyanın SHA-256'sı |
 | `data_gate` | Profil + PII + kalite + zorunlu metadata | `dataset_card.md/json`, `data_gate.json`, `pii_columns` |
 | `train` | Lojistik regresyon eğitir | `log_input` ile dataset lineage, parametreler, model |
 | `model_gate` | AUC ve parity gap | metrikler, `model_gate.json` |

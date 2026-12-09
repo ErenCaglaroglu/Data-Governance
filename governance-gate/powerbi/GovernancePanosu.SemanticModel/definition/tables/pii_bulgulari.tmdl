@@ -1,0 +1,31 @@
+table pii_bulgulari
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column veri_seti
+		dataType: string
+		summarizeBy: none
+		sourceColumn: veri_seti
+
+	column kolon
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kolon
+
+	column anonimlestirildi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: anonimlestirildi
+
+	partition pii_bulgulari = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents("C:\Users\pc\Desktop\DataGovernance-mlflow\governance-gate\powerbi_data\pii_bulgulari.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"run_id", type text}, {"veri_seti", type text}, {"kolon", type text}, {"anonimlestirildi", type text}}, "en-US")
+				in
+				    Tipler

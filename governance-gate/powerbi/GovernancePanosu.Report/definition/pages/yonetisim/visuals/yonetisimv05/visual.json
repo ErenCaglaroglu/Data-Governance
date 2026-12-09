@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "yonetisimv05",
+  "position": {
+    "x": 770,
+    "y": 78,
+    "z": 5000,
+    "width": 235,
+    "height": 100,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "Yakalanan Kişisel Veri Kolonu"
+                }
+              },
+              "queryRef": "calistirmalar.Yakalanan Kişisel Veri Kolonu",
+              "nativeQueryRef": "Yakalanan Kişisel Veri Kolonu"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

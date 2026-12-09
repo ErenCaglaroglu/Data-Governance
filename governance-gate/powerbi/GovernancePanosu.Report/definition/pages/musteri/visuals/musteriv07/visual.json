@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "musteriv07",
+  "position": {
+    "x": 375,
+    "y": 190,
+    "z": 7000,
+    "width": 340,
+    "height": 250,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "il"
+                }
+              },
+              "queryRef": "musteri_tahminleri.il",
+              "nativeQueryRef": "il"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "Ortalama Ayrılma Olasılığı"
+                }
+              },
+              "queryRef": "musteri_tahminleri.Ortalama Ayrılma Olasılığı",
+              "nativeQueryRef": "Ortalama Ayrılma Olasılığı"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'İllere göre ayrılma riski'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

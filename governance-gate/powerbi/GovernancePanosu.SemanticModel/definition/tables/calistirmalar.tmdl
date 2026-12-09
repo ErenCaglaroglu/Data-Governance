@@ -1,0 +1,151 @@
+table calistirmalar
+
+	measure 'Toplam Deneme' = COUNTROWS(calistirmalar)
+		formatString: 0
+
+	measure Durdurulan = CALCULATE(COUNTROWS(calistirmalar), calistirmalar[sonuc] = "Durduruldu")
+		formatString: 0
+
+	measure 'Geçen' = CALCULATE(COUNTROWS(calistirmalar), calistirmalar[sonuc] = "Geçti")
+		formatString: 0
+
+	measure 'Durdurma Oranı' = DIVIDE([Durdurulan], [Toplam Deneme])
+		formatString: 0%
+
+	measure 'Anonimleştirilen Deneme' = CALCULATE(COUNTROWS(calistirmalar), calistirmalar[anonimlestirme] = "Evet")
+		formatString: 0
+
+	measure 'Yakalanan Kişisel Veri Kolonu' = COUNTROWS(pii_bulgulari) + 0
+		formatString: 0
+
+	measure 'Canlıdaki Model' = "v" & CALCULATE(MAX(model_surumleri[model_surumu]), model_surumleri[champion_mi] = "Evet")
+
+	measure 'Canlı Model AUC' = CALCULATE(MAX(model_surumleri[roc_auc]), model_surumleri[champion_mi] = "Evet")
+		formatString: 0.000
+
+	measure 'Son Onaylayan' = CALCULATE(MAX(model_surumleri[onaylayan]), model_surumleri[champion_mi] = "Evet")
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column calistirma
+		dataType: string
+		summarizeBy: none
+		sourceColumn: calistirma
+
+	column veri_seti
+		dataType: string
+		summarizeBy: none
+		sourceColumn: veri_seti
+
+	column baslangic_utc
+		dataType: string
+		summarizeBy: none
+		sourceColumn: baslangic_utc
+
+	column bitis_utc
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bitis_utc
+
+	column mlflow_durumu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mlflow_durumu
+
+	column yonetisim_durumu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: yonetisim_durumu
+
+	column sonuc
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sonuc
+
+	column durdugu_kapi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: durdugu_kapi
+
+	column durdurma_sebebi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: durdurma_sebebi
+
+	column veri_kapisi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: veri_kapisi
+
+	column model_kapisi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_kapisi
+
+	column pii_kolon_sayisi
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: pii_kolon_sayisi
+
+	column pii_kolonlari
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pii_kolonlari
+
+	column anonimlestirme
+		dataType: string
+		summarizeBy: none
+		sourceColumn: anonimlestirme
+
+	column anonimlestirilen_kolonlar
+		dataType: string
+		summarizeBy: none
+		sourceColumn: anonimlestirilen_kolonlar
+
+	column satir_sayisi
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: satir_sayisi
+
+	column roc_auc
+		dataType: double
+		summarizeBy: none
+		sourceColumn: roc_auc
+
+	column dogruluk
+		dataType: double
+		summarizeBy: none
+		sourceColumn: dogruluk
+
+	column f1
+		dataType: double
+		summarizeBy: none
+		sourceColumn: f1
+
+	column adalet_farki
+		dataType: double
+		summarizeBy: none
+		sourceColumn: adalet_farki
+
+	column model_surumu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_surumu
+
+	column onaylayan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: onaylayan
+
+	partition calistirmalar = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents("C:\Users\pc\Desktop\DataGovernance-mlflow\governance-gate\powerbi_data\calistirmalar.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"run_id", type text}, {"calistirma", type text}, {"veri_seti", type text}, {"baslangic_utc", type text}, {"bitis_utc", type text}, {"mlflow_durumu", type text}, {"yonetisim_durumu", type text}, {"sonuc", type text}, {"durdugu_kapi", type text}, {"durdurma_sebebi", type text}, {"veri_kapisi", type text}, {"model_kapisi", type text}, {"pii_kolon_sayisi", Int64.Type}, {"pii_kolonlari", type text}, {"anonimlestirme", type text}, {"anonimlestirilen_kolonlar", type text}, {"satir_sayisi", Int64.Type}, {"roc_auc", type number}, {"dogruluk", type number}, {"f1", type number}, {"adalet_farki", type number}, {"model_surumu", type text}, {"onaylayan", type text}}, "en-US")
+				in
+				    Tipler

@@ -1,0 +1,12 @@
+﻿run_id,veri_seti,kolon,anonimlestirildi
+45b61e7475da47b487a5ea57c57e8eb6,with_pii,ad_soyad,Hayır
+45b61e7475da47b487a5ea57c57e8eb6,with_pii,email,Hayır
+45b61e7475da47b487a5ea57c57e8eb6,with_pii,telefon,Hayır
+45b61e7475da47b487a5ea57c57e8eb6,with_pii,tckn,Hayır
+45b61e7475da47b487a5ea57c57e8eb6,with_pii,iban,Hayır
+f0596bdf35f14a41b6ad2f53efd70444,with_pii_anonim,ad_soyad,Evet
+f0596bdf35f14a41b6ad2f53efd70444,with_pii_anonim,email,Evet
+f0596bdf35f14a41b6ad2f53efd70444,with_pii_anonim,iban,Evet
+f0596bdf35f14a41b6ad2f53efd70444,with_pii_anonim,tckn,Evet
+f0596bdf35f14a41b6ad2f53efd70444,with_pii_anonim,telefon,Evet
+f0596bdf35f14a41b6ad2f53efd70444,with_pii_anonim,yas,Evet

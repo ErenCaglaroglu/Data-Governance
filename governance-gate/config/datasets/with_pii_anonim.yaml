@@ -1,0 +1,20 @@
+file: data/with_pii.csv
+target: churn
+id_column: musteri_id
+# Ham veri eğitimden önce anonimleştirilir (policy.yaml > anonymization)
+anonymize: true
+categorical: [il]   # yaş grubu modele girmez, sadece adalet ölçümünde kullanılır
+numeric: [abonelik_suresi_ay, aylik_ucret, sikayet_sayisi]
+metadata:
+  dataset_name: Müşteri churn eğitim seti (ham CRM çıktısı, pipeline içinde anonimleştirildi)
+  version: "2026-12"
+  owner: CRM Analitik Ekibi
+  steward: Veri Yönetişimi Ofisi
+  source_system: crm.customer_snapshot (sentetik)
+  collection_method: Aylık CRM snapshot, ham çıktı; ad, e-posta, telefon, IBAN silindi, TCKN takma ada çevrildi, yaş aralığa dönüştürüldü
+  time_range: 2019-2025
+  intended_use: Abonelik iptali (churn) riskinin tahmini, elde tutma kampanyası önceliklendirme
+  out_of_scope_use: Bireysel fiyatlandırma, kredi kararı, işe alım
+  known_limitations: Sentetik veri; takma adlı anahtar KVKK kapsamında hâlâ kişisel veridir
+  license: Kurum içi kullanım
+  upstream: crm.customer, crm.subscription, crm.complaint

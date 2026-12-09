@@ -1,0 +1,4 @@
+﻿model_surumu,olusturulma_utc,veri_seti,anonimlestirme,risk_seviyesi,roc_auc,adalet_farki,onay_durumu,onaylayan,onay_zamani,onay_notu,champion_mi,run_id
+1,2026-12-09 13:59:06,clean,Hayır,low,0.7639,0.0999,approved,admin,2026-12-09T15:00:54+00:00,olsun,Hayır,8038e6584fe8473a974084281da0b903
+2,2026-12-09 14:56:52,clean,Hayır,low,0.7639,0.0999,approved,admin,2026-12-09T15:01:01+00:00,olsun,Hayır,e8a8e40fa0ce42d9a390c3d6f842796b
+3,2026-12-09 15:08:17,with_pii_anonim,Evet,low,0.7639,0.0999,approved,admin,2026-12-09T15:11:18+00:00,olsun,Evet,f0596bdf35f14a41b6ad2f53efd70444

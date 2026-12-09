@@ -1,0 +1,11 @@
+relationship iliski_1
+	fromColumn: pii_bulgulari.run_id
+	toColumn: calistirmalar.run_id
+
+relationship iliski_2
+	fromColumn: adalet.run_id
+	toColumn: calistirmalar.run_id
+
+relationship iliski_3
+	fromColumn: musteri_tahminleri.model_surumu
+	toColumn: model_surumleri.model_surumu

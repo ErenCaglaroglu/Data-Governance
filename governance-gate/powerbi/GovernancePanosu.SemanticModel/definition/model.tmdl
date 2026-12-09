@@ -1,0 +1,13 @@
+model Model
+	culture: tr-TR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: tr-TR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table calistirmalar
+ref table model_surumleri
+ref table pii_bulgulari
+ref table adalet
+ref table musteri_tahminleri

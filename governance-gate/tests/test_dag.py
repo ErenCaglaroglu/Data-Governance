@@ -19,7 +19,7 @@ def dag():
 
 
 def test_task_order(dag):
-    order = ["ingest", "data_gate", "train", "model_gate", "register", "human_approval"]
+    order = ["ingest", "anonymize", "data_gate", "train", "model_gate", "register", "human_approval"]
     for up, down in zip(order, order[1:]):
         assert down in dag.get_task(up).downstream_task_ids
     assert {"register", "human_approval"} <= dag.get_task("apply_decision").upstream_task_ids

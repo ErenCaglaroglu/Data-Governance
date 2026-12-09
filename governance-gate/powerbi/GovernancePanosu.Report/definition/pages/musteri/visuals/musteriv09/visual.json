@@ -1,0 +1,175 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "musteriv09",
+  "position": {
+    "x": 20,
+    "y": 452,
+    "z": 9000,
+    "width": 1040,
+    "height": 260,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "musteri_id"
+                }
+              },
+              "queryRef": "musteri_tahminleri.musteri_id",
+              "nativeQueryRef": "musteri_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "il"
+                }
+              },
+              "queryRef": "musteri_tahminleri.il",
+              "nativeQueryRef": "il"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "yas_grubu"
+                }
+              },
+              "queryRef": "musteri_tahminleri.yas_grubu",
+              "nativeQueryRef": "yas_grubu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "abonelik_suresi_ay"
+                }
+              },
+              "queryRef": "musteri_tahminleri.abonelik_suresi_ay",
+              "nativeQueryRef": "abonelik_suresi_ay"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "aylik_ucret"
+                }
+              },
+              "queryRef": "musteri_tahminleri.aylik_ucret",
+              "nativeQueryRef": "aylik_ucret"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "sikayet_sayisi"
+                }
+              },
+              "queryRef": "musteri_tahminleri.sikayet_sayisi",
+              "nativeQueryRef": "sikayet_sayisi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "ayrilma_olasiligi"
+                }
+              },
+              "queryRef": "musteri_tahminleri.ayrilma_olasiligi",
+              "nativeQueryRef": "ayrilma_olasiligi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "risk_segmenti"
+                }
+              },
+              "queryRef": "musteri_tahminleri.risk_segmenti",
+              "nativeQueryRef": "risk_segmenti"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "musteri_tahminleri"
+                  }
+                },
+                "Property": "ayrilma_olasiligi"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aranacak müşteriler (en riskliden başlayarak)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

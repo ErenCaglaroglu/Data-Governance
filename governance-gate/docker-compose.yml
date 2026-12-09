@@ -28,10 +28,16 @@ services:
       GOVERNANCE_HOME: /opt/governance
       MLFLOW_TRACKING_URI: http://mlflow:5000
       MLFLOW_DISABLE_AGENT_HINT: "1"
+      GOVERNANCE_WORKDIR: /opt/airflow/work
+      GOVERNANCE_REPORT_DIR: /opt/powerbi_data
+      # Takma adlandırma tuzu. Demo değeri; gerçek ortamda gizli bir değerle (secret) değiştirin.
+      GOVERNANCE_PSEUDONYM_SALT: ${GOVERNANCE_PSEUDONYM_SALT:-demo-tuz-degistirin}
     volumes:
       - ./:/opt/governance:ro
       - airflow-data:/opt/airflow
       - ./config/airflow_passwords.json:/opt/airflow/passwords.json
+      # Power BI tabloları buraya yazılır (scripts/export_powerbi.py)
+      - ./powerbi_data:/opt/powerbi_data
 
 volumes:
   mlflow-data:

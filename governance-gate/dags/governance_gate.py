@@ -1,4 +1,4 @@
-"""Governance gate pipeline: veri kapısı -> eğitim -> model kapısı -> kayıt -> insan onayı -> terfi.
+"""Governance gate pipeline: (anonimleştirme) -> veri kapısı -> eğitim -> model kapısı -> kayıt -> insan onayı -> terfi.
 
 Her DAG çalışması tek bir MLflow run'ına yazar. Kapılardan biri durdurursa run FAILED olarak
 kapanır ve sebebi hem Airflow log'unda hem MLflow etiketlerinde kalır (engellenen denemeler de
@@ -32,11 +32,12 @@ def _mlflow():
     return mlflow
 
 
-def _load(dataset: str):
+def _load(dataset: str, data_path: str | None = None):
+    """data_path verilirse (anonimleştirilmiş kopya) ham dosya yerine o okunur."""
     import pandas as pd
     from governance.policy import load_yaml
     ds_cfg = load_yaml(HOME / "config" / "datasets" / f"{dataset}.yaml")
-    df = pd.read_csv(HOME / ds_cfg["file"])
+    df = pd.read_csv(data_path or (HOME / ds_cfg["file"]))
     return ds_cfg, df, load_yaml(POLICY_PATH)
 
 
@@ -50,7 +51,7 @@ def _log_text(mlflow, text: str, artifact_file: str) -> None:
     start_date=pendulum.datetime(2026, 12, 1, tz="Europe/Istanbul"),
     catchup=False,
     tags=["governance", "mlflow"],
-    params={"dataset": Param("clean", enum=["clean", "clean_with_age", "with_pii"],
+    params={"dataset": Param("clean", enum=["clean", "clean_with_age", "with_pii", "with_pii_anonim"],
                              description="Eğitilecek veri seti")},
     doc_md=__doc__,
 )
@@ -80,6 +81,44 @@ def governance_gate():
         return {"dataset": dataset, "sha256": sha, "n_rows": len(df), "run_id": run.info.run_id}
 
     @task
+    def anonymize(info: dict) -> dict:
+        """Veri setinde `anonymize: true` ise PII'yi temizle: sil, takma ada çevir, genelleştir.
+
+        Ham dosyaya dokunulmaz; temizlenmiş kopya çalışma klasörüne yazılır ve sonraki adımlar
+        onu kullanır. Ham ve temiz dosyanın parmak izleri ayrı ayrı MLflow'a yazılır.
+        """
+        from governance.anonymize import anonymize as run_anonymize
+        from governance.pii_rules import detect_pii
+        from governance.policy import file_sha256
+
+        ds_cfg, df, policy = _load(info["dataset"])
+        if not ds_cfg.get("anonymize"):
+            print("Bu veri setinde anonimleştirme tanımlı değil, ham veri veri kapısına gidiyor.")
+            return info
+
+        salt = os.environ.get("GOVERNANCE_PSEUDONYM_SALT", "")
+        clean_df, report = run_anonymize(df, detect_pii(df), policy["anonymization"], salt)
+        workdir = Path(os.environ.get("GOVERNANCE_WORKDIR", tempfile.gettempdir()))
+        workdir.mkdir(parents=True, exist_ok=True)
+        out_path = workdir / f"{info['run_id']}_anonim.csv"
+        clean_df.to_csv(out_path, index=False)
+        sha = file_sha256(out_path)
+
+        mlflow = _mlflow()
+        with mlflow.start_run(run_id=info["run_id"]):
+            _log_text(mlflow, report.to_markdown(), "governance/anonymization_report.md")
+            mlflow.log_dict(report.to_dict(), "governance/anonymization_report.json")
+            mlflow.set_tags({
+                "anonymization": "applied" if report.applied else "none",
+                "anonymized_columns": ",".join(a.column for a in report.actions) or "-",
+                "raw_dataset_sha256": info["sha256"],
+                "dataset_sha256": sha,
+            })
+        print(report.to_markdown())
+        return {**info, "data_path": str(out_path), "raw_sha256": info["sha256"], "sha256": sha,
+                "anonymization": "applied" if report.applied else "none"}
+
+    @task
     def data_gate(info: dict) -> dict:
         """Governance kapısı 1: profil + PII + kalite + metadata. Geçmezse DAG burada durur."""
         from governance.card import build_card_json, build_card_markdown
@@ -87,7 +126,7 @@ def governance_gate():
         from governance.policy import evaluate_data_gate
         from governance.profiler import profile_dataframe
 
-        ds_cfg, df, policy = _load(info["dataset"])
+        ds_cfg, df, policy = _load(info["dataset"], info.get("data_path"))
         prof = profile_dataframe(df)
         pii = detect_pii(df)
         meta = ds_cfg["metadata"]
@@ -120,14 +159,14 @@ def governance_gate():
         """Modeli eğit; dataset'i, parametreleri ve modeli aynı MLflow run'ına bağla."""
         from governance.training import build_pipeline, split
 
-        ds_cfg, df, _ = _load(ctx["dataset"])
+        ds_cfg, df, _ = _load(ctx["dataset"], ctx.get("data_path"))
         X_train, X_test, y_train, y_test = split(df, ds_cfg)
         model = build_pipeline(ds_cfg).fit(X_train, y_train)
 
         mlflow = _mlflow()
         with mlflow.start_run(run_id=ctx["run_id"]):
             dataset = mlflow.data.from_pandas(
-                df, source=str(HOME / ds_cfg["file"]), targets=ds_cfg["target"],
+                df, source=ctx.get("data_path") or str(HOME / ds_cfg["file"]), targets=ds_cfg["target"],
                 name=f"{ctx['dataset']}@{ctx['sha256'][:12]}")
             mlflow.log_input(dataset, context="training")
             mlflow.log_params({"algorithm": "LogisticRegression", "C": 1.0,
@@ -142,7 +181,7 @@ def governance_gate():
         from governance.policy import evaluate_model_gate
         from governance.training import evaluate, split
 
-        ds_cfg, df, policy = _load(ctx["dataset"])
+        ds_cfg, df, policy = _load(ctx["dataset"], ctx.get("data_path"))
         _, X_test, _, y_test = split(df, ds_cfg)
         mlflow = _mlflow()
         model = mlflow.sklearn.load_model(ctx["model_uri"])
@@ -184,6 +223,7 @@ def governance_gate():
             "dataset": ctx["dataset"],
             "dataset_sha256": ctx["sha256"],
             "pii_check": "no_blocked_pii",
+            "anonymization": ctx.get("anonymization", "none"),
             "data_gate": dg.status,
             "model_gate": mg.status,
             "risk_level": risk,
@@ -267,7 +307,7 @@ def governance_gate():
         return res
 
     info = ingest()
-    checked = data_gate(info)
+    checked = data_gate(anonymize(info))
     trained = train(checked)
     gated = model_gate(trained)
     registered = register(gated)

@@ -1,0 +1,39 @@
+table adalet
+
+	measure 'Pozitif Tahmin Oranı' = AVERAGE(adalet[pozitif_tahmin_orani])
+		formatString: 0.0%
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column veri_seti
+		dataType: string
+		summarizeBy: none
+		sourceColumn: veri_seti
+
+	column model_surumu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_surumu
+
+	column yas_grubu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: yas_grubu
+
+	column pozitif_tahmin_orani
+		dataType: double
+		summarizeBy: none
+		sourceColumn: pozitif_tahmin_orani
+
+	partition adalet = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents("C:\Users\pc\Desktop\DataGovernance-mlflow\governance-gate\powerbi_data\adalet.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"run_id", type text}, {"veri_seti", type text}, {"model_surumu", type text}, {"yas_grubu", type text}, {"pozitif_tahmin_orani", type number}}, "en-US")
+				in
+				    Tipler

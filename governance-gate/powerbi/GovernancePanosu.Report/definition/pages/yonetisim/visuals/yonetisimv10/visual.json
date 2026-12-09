@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "yonetisimv10",
+  "position": {
+    "x": 20,
+    "y": 452,
+    "z": 10000,
+    "width": 640,
+    "height": 260,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "veri_seti"
+                }
+              },
+              "queryRef": "calistirmalar.veri_seti",
+              "nativeQueryRef": "veri_seti"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "sonuc"
+                }
+              },
+              "queryRef": "calistirmalar.sonuc",
+              "nativeQueryRef": "sonuc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "durdugu_kapi"
+                }
+              },
+              "queryRef": "calistirmalar.durdugu_kapi",
+              "nativeQueryRef": "durdugu_kapi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "durdurma_sebebi"
+                }
+              },
+              "queryRef": "calistirmalar.durdurma_sebebi",
+              "nativeQueryRef": "durdurma_sebebi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "anonimlestirme"
+                }
+              },
+              "queryRef": "calistirmalar.anonimlestirme",
+              "nativeQueryRef": "anonimlestirme"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "model_surumu"
+                }
+              },
+              "queryRef": "calistirmalar.model_surumu",
+              "nativeQueryRef": "model_surumu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calistirmalar"
+                    }
+                  },
+                  "Property": "onaylayan"
+                }
+              },
+              "queryRef": "calistirmalar.onaylayan",
+              "nativeQueryRef": "onaylayan"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Denetim kaydı: her deneme'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "musteriv08",
+  "position": {
+    "x": 730,
+    "y": 190,
+    "z": 8000,
+    "width": 330,
+    "height": 250,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "sikayet_sayisi"
+                }
+              },
+              "queryRef": "musteri_tahminleri.sikayet_sayisi",
+              "nativeQueryRef": "sikayet_sayisi"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "musteri_tahminleri"
+                    }
+                  },
+                  "Property": "Ortalama Ayrılma Olasılığı"
+                }
+              },
+              "queryRef": "musteri_tahminleri.Ortalama Ayrılma Olasılığı",
+              "nativeQueryRef": "Ortalama Ayrılma Olasılığı"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Şikâyet sayısına göre risk'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

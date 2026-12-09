@@ -57,13 +57,14 @@ docker compose ps
 python scripts\run_scenarios.py
 ```
 
-**B. Arayüzden:** Airflow'da `governance_gate` DAG'ını aç, sağ üstte **Tetikle (Trigger)**'a bas, `dataset` alanından `with_pii`, `clean_with_age` veya `clean` seç ve çalıştır. Her biri için tekrarla.
+**B. Arayüzden:** Airflow'da `governance_gate` DAG'ını aç, sağ üstte **Tetikle (Trigger)**'a bas, `dataset` alanından `with_pii`, `clean_with_age`, `clean` veya `with_pii_anonim` seç ve çalıştır. Her biri için tekrarla.
 
 Bir iki dakika sonra:
 
 - `with_pii` çalıştırmasında `data_gate` kırmızı olur. Görevin **Günlükler (Logs)** sekmesinde hangi kolonların PII olduğu yazar.
 - `clean_with_age` çalıştırmasında `model_gate` kırmızı olur. Sebep: yaş grupları arası parity gap eşiği aşıyor.
 - `clean` çalıştırmasında `human_approval` turuncu kalır ve onay bekler.
+- `with_pii_anonim` çalıştırmasında aynı ham veri önce `anonymize` adımında temizlenir (KVKK için), sonra iki kapıdan geçip onay bekler. Yapılanlar MLflow'da run > Artifacts > `governance/anonymization_report.md` içinde.
 
 ## 5. Onayı ver
 
@@ -80,6 +81,17 @@ Bir iki dakika sonra:
 - Sol menüde **Models** (veya AI Registry) > `churn_model` > **Version 1**: `@champion` takma adı, model kartı ve `approved_by` etiketi.
 
 Ekran görüntülerinde onaylayan senin kullanıcın görünsün istersen `docker-compose.yml` ve `config/airflow_passwords.json` içindeki `admin` adını değiştirip `docker compose up -d` ile yeniden başlat.
+
+## 7. Power BI panosu (isteğe bağlı)
+
+Adım adım anlatım: [POWERBI.md](POWERBI.md). Kısaca:
+
+```powershell
+docker compose exec airflow python /opt/governance/scripts/export_powerbi.py
+python scriptsuild_powerbi_project.py
+```
+
+Sonra `powerbi\GovernancePanosu.pbip` dosyasını Power BI Desktop ile aç ve **Giriş > Yenile**'ye bas.
 
 ## Durdurma ve sıfırlama
 

@@ -1,0 +1,76 @@
+table musteri_tahminleri
+
+	measure 'Müşteri Sayısı' = COUNTROWS(musteri_tahminleri)
+		formatString: #,0
+
+	measure 'Ortalama Ayrılma Olasılığı' = AVERAGE(musteri_tahminleri[ayrilma_olasiligi])
+		formatString: 0.0%
+
+	measure 'Yüksek Riskli Müşteri' = CALCULATE(COUNTROWS(musteri_tahminleri), musteri_tahminleri[risk_segmenti] = "Yüksek")
+		formatString: #,0
+
+	measure 'Yüksek Risk Oranı' = DIVIDE([Yüksek Riskli Müşteri], [Müşteri Sayısı])
+		formatString: 0.0%
+
+	measure 'Risk Altındaki Aylık Gelir' = CALCULATE(SUM(musteri_tahminleri[aylik_ucret]), musteri_tahminleri[risk_segmenti] = "Yüksek")
+		formatString: #,0 ₺
+
+	column musteri_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: musteri_id
+
+	column il
+		dataType: string
+		summarizeBy: none
+		sourceColumn: il
+
+	column yas_grubu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: yas_grubu
+
+	column abonelik_suresi_ay
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: abonelik_suresi_ay
+
+	column aylik_ucret
+		dataType: double
+		summarizeBy: none
+		sourceColumn: aylik_ucret
+
+	column sikayet_sayisi
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sikayet_sayisi
+
+	column gercek_churn
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: gercek_churn
+
+	column ayrilma_olasiligi
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ayrilma_olasiligi
+
+	column risk_segmenti
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_segmenti
+
+	column model_surumu
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_surumu
+
+	partition musteri_tahminleri = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents("C:\Users\pc\Desktop\DataGovernance-mlflow\governance-gate\powerbi_data\musteri_tahminleri.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"musteri_id", Int64.Type}, {"il", type text}, {"yas_grubu", type text}, {"abonelik_suresi_ay", Int64.Type}, {"aylik_ucret", type number}, {"sikayet_sayisi", Int64.Type}, {"gercek_churn", Int64.Type}, {"ayrilma_olasiligi", type number}, {"risk_segmenti", type text}, {"model_surumu", type text}}, "en-US")
+				in
+				    Tipler
